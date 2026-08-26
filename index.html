@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balla Jaipreeth | Software Engineer</title>
+    
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* Deep Navy & Champagne Gold */
+            --bg-main: #070B14;
+            --bg-secondary: #0D1424;
+            --bg-tertiary: #131B2F;
+            
+            --accent: #DFC37A; /* Champagne Gold */
+            --accent-glow: rgba(223, 195, 122, 0.15);
+            
+            --text-primary: #F4F6F8;
+            --text-secondary: #A0ABC0;
+            --text-muted: #6B7280;
+            
+            --border-subtle: rgba(223, 195, 122, 0.2);
+            
+            --font-main: 'Inter', sans-serif;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-brand span {
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 50%);
+            z-index: -1;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.25rem;
+        }
+        
+        .hero-title span {
+            background: linear-gradient(180deg, #F2DFA4 0%, #DFC37A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-intro {
+            max-width: 550px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+            background-color: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlight {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 2fr 1fr;
+                align-items: center;
+            }
+        }
+
+        /* Experience */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 2rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+        }
+
+        .timeline-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: baseline;
+            }
+        }
+
+        .timeline-role {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .timeline-company {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timeline-content {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .timeline-content ul {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .timeline-content li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-content li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .project-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            background: var(--bg-secondary);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-context {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .project-links a {
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .project-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            color: var(--text-secondary);
+            font-family: var(--font-main);
+        }
+
+        /* Achievements */
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .achievement-item {
+            background: var(--bg-secondary);
+            border-left: 2px solid var(--accent);
+            padding: 1.5rem 2rem;
+            border-radius: 0 8px 8px 0;
+            transition: var(--transition);
+        }
+
+        .achievement-item:hover {
+            background: var(--bg-tertiary);
+            transform: translateX(5px);
+        }
+
+        .achievement-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .skill-group h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">Jaipreeth<span>.</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero" id="home">
+            <h1 class="hero-title"><span>Balla Jaipreeth</span></h1>
+            <h2 class="hero-subtitle">CS Student & Software Engineer</h2>
+            <p class="hero-intro">
+                B.Tech CSE student specializing in backend architecture and AI/ML integrations. Passionate about writing clean code and algorithmic problem solving.
+            </p>
+            <div class="social-links">
+                <a href="https://github.com/Jaipreeth-B" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                    <i data-lucide="github" width="20" height="20"></i>
+                </a>
+                <a href="https://linkedin.com/in/balla-jaipreeth" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                    <i data-lucide="linkedin" width="20" height="20"></i>
+                </a>
+                <a href="mailto:jaipreethballa@gmail.com" class="social-link" aria-label="Email">
+                    <i data-lucide="mail" width="20" height="20"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        Hello! I'm Jaipreeth, a B.Tech Computer Science student at Geethanjali College of Engineering and Technology. My journey into software engineering started with an intense curiosity for how systems operate under the hood, which quickly grew into a passion for <span class="about-highlight">backend architecture and artificial intelligence</span>.
+                    </p>
+                    <p>
+                        Beyond building projects, I am a dedicated problem solver. I spend a significant amount of time competing on platforms like LeetCode and CodeChef, where I enjoy tackling complex algorithmic challenges using data structures like Segment Trees and Dynamic Programming. This analytical mindset helped me secure the <span class="about-highlight">95th Percentile in GATE CS</span>.
+                    </p>
+                    <p>
+                        Whether I'm engineering privacy-first local LLMs in Go or structuring a robust database layer in Python, my goal is always the same: to write clean, efficient, and scalable code that makes a tangible impact. 
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-role">Software Engineering Intern (AI/ML)</h3>
+                            <div class="timeline-company">Cantilever Labs</div>
+                        </div>
+                        <div class="timeline-date">May 2025 – June 2025 | Remote</div>
+                    </div>
+                    <div class="timeline-content">
+                        <ul>
+                            <li>Engineered modular Python data pipelines to clean and preprocess medical datasets for lung cancer predictive modeling.</li>
+                            <li>Evaluated ML algorithms using Scikit-learn and Pandas to establish baseline accuracy and optimize data ingestion.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-context">Team Project</div>
+                            <h3 class="project-title">AI-Powered Smart Calendar</h3>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Jaipreeth-B" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <i data-lucide="github" width="20" height="20"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="project-desc">
+                        Architected backend infrastructure and scheduling logic in Go/Gin. Engineered privacy-first AI integration orchestrating local LLMs (Llama, Gemma) via Ollama for zero-telemetry. Implemented an SQLite layer for sub-millisecond event retrieval.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Go</span>
+                        <span class="tech-tag">Gin</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Ollama</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-context">Academic Project</div>
+                            <h3 class="project-title">GUI Text-Based Adventure</h3>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Jaipreeth-B" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <i data-lucide="github" width="20" height="20"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="project-desc">
+                        Architected an interactive Java Swing game using event-driven UI management. Applied core OOP principles (Inheritance, Polymorphism) to design modular entities and process complex narrative decision trees.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Swing</span>
+                        <span class="tech-tag">OOP</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section" id="achievements">
+            <h2 class="section-title">Achievements</h2>
+            <div class="achievement-list">
+                <div class="achievement-item">
+                    <h3 class="achievement-title">GATE CS 2026 Achiever</h3>
+                    <p class="achievement-desc">Secured the <strong>95th Percentile</strong> among 170,000+ candidates nationwide.</p>
+                </div>
+                <div class="achievement-item">
+                    <h3 class="achievement-title">Competitive Programming</h3>
+                    <p class="achievement-desc">Solved 250+ DSA problems. Peak ratings of <strong>1716 (LeetCode)</strong> and <strong>1453 (CodeChef)</strong>.</p>
+                </div>
+                <div class="achievement-item">
+                    <h3 class="achievement-title">Algorithmic Expertise</h3>
+                    <p class="achievement-desc">Consistently utilized Dynamic Programming, Segment Trees, and Tries in global timed contests.</p>
+                </div>
+                <div class="achievement-item">
+                    <h3 class="achievement-title">Academics & Education</h3>
+                    <p class="achievement-desc">B.Tech in Computer Science and Engineering at Geethanjali College of Engineering and Technology (CGPA: 8.3/10.0).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C / C++</span>
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">Go</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Frameworks & DBs</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Gin Framework</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Ollama</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Tools & Tech</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Local LLMs</span>
+                        <span class="skill-tag">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-socials">
+                <a href="https://github.com/Jaipreeth-B" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i data-lucide="github" width="24" height="24"></i>
+                </a>
+                <a href="https://linkedin.com/in/balla-jaipreeth" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i data-lucide="linkedin" width="24" height="24"></i>
+                </a>
+                <a href="mailto:jaipreethballa@gmail.com" aria-label="Email">
+                    <i data-lucide="mail" width="24" height="24"></i>
+                </a>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2026 Balla Jaipreeth. Built with minimal design.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once animated in
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach((section) => {
+            section.classList.add('fade-in-section');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
