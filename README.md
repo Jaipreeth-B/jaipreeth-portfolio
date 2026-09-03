@@ -4,7 +4,7 @@ Welcome to the repository for my personal portfolio website. This site serves as
 
 ## 🚀 Live Demo
 
-[Link to your live Vercel deployment will go here]
+[[Link to your live Vercel deployment will go here]](https://jaipreeth-portfolio-hylce1yk6-jaipreeth-bs-projects.vercel.app/)
 
 ## 🛠️ Tech Stack
 
