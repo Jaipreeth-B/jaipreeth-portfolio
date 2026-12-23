@@ -1,0 +1,137 @@
+@import '@fontsource/dela-gothic-one/latin-400.css';
+
+/* Latin subsets only: the packages' own stylesheets list over 100 Japanese ones. */
+@font-face {
+  font-family: 'M PLUS 1 Variable';
+  src: url('../../node_modules/@fontsource-variable/m-plus-1/files/m-plus-1-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dela Kana';
+  src: url('/fonts/dela-kana.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The slash between the two worlds */
+.slash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.slash i {
+  position: absolute;
+  inset: -2px -60vw;
+  background: var(--ink);
+  clip-path: polygon(30vh 0, 100% 0, calc(100% - 30vh) 100%, 0 100%);
+  transform: translateX(-130%);
+}
+
+.slash i:nth-child(1) { --ink: #ffc93c; }
+.slash i:nth-child(2) { --ink: #ff4b3e; }
+.slash i:nth-child(3) { --ink: #16121f; }
+
+.slash[data-to='software'] i:nth-child(1) { --ink: #c3cbff; }
+.slash[data-to='software'] i:nth-child(2) { --ink: #1f35e6; }
+.slash[data-to='software'] i:nth-child(3) { --ink: #ffffff; }
+
+.slash[data-phase='in'] i {
+  transform: none;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.slash[data-phase='out'] i {
+  transform: translateX(130%);
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.slash[data-phase='in'] i:nth-child(2),
+.slash[data-phase='out'] i:nth-child(2) { transition-delay: 0.07s; }
+.slash[data-phase='in'] i:nth-child(3) { transition-delay: 0.14s; }
+.slash[data-phase='out'] i:nth-child(1) { transition-delay: 0.14s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
