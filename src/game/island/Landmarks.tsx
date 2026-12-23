@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { landmarks, type LandmarkId } from '../../data/games'
+import { useBoard } from '../board'
 import { heightAt } from './terrain'
 import { Shape } from './Toon'
 import { uniforms, useIsland } from './world'
@@ -45,6 +46,25 @@ function Bell() {
   )
 }
 
+/** The health bar from the game: five moons that shrink as health goes. */
+function Moons() {
+  const health = useBoard((s) => s.moons)
+  const refs = useRef<(THREE.Group | null)[]>([])
+  useFrame((_, dt) => {
+    refs.current.forEach((g, i) => {
+      if (!g) return
+      const goal = Math.max(0.001, Math.min(1, health - i)) * 0.62
+      g.scale.setScalar(g.scale.x + (goal - g.scale.x) * Math.min(1, dt * 8))
+      g.position.y = 3.95 - Math.abs(i - 2) * 0.16 + Math.sin(uniforms.uTime.value * 1.4 + i) * 0.05
+    })
+  })
+  return [0, 1, 2, 3, 4].map((i) => (
+    <group key={i} ref={(g) => void (refs.current[i] = g)} position={[(i - 2) * 0.76, 3.9, 0.2]}>
+      <Shape geo={ball} color="#fff1c9" tone={1} glow />
+    </group>
+  ))
+}
+
 function Skyline() {
   const towers: [number, number, number, number, string][] = [
     [-0.95, 0.1, 1, 1.9, '#5b5fa8'],
@@ -63,7 +83,7 @@ function Skyline() {
           )}
         </group>
       ))}
-      <Shape geo={ball} color="#fff1c9" tone={1} glow scale={0.8} position={[-0.95, 2.9, 0]} />
+      <Moons />
     </group>
   )
 }
@@ -114,7 +134,9 @@ function Sword() {
 }
 
 function Tiles() {
-  const marks = ['x', 'o', 'x', '', 'x', 'o', 'o', '', 'x']
+  // Mirrors the board on the card. Before a game starts it shows a finished one.
+  const cells = useBoard((s) => s.cells)
+  const marks = cells.some(Boolean) ? cells.map((c) => c?.toLowerCase() ?? '') : ['x', 'o', 'x', '', 'x', 'o', 'o', '', 'x']
   return (
     <group rotation={[0, 0.2, 0]}>
       {marks.map((m, i) => {

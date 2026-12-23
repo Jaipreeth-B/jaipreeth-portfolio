@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import { landmarks, type LandmarkId } from '../../data/games'
 import { heightAt } from './terrain'
 import { sound } from './sound'
+import { HERO_AT } from './shots'
 
 export type CreatureState = 'patrol' | 'investigate' | 'search' | 'chase' | 'retreat'
 
@@ -52,9 +53,13 @@ export const uniforms = {
   uSky: { value: 0 },
   uFlash: { value: 0 },
   uDpr: { value: 1 },
+  /** x, z, radius: colour that follows the page as it scrolls */
+  uFocus: { value: [new THREE.Vector3(), new THREE.Vector3()] },
+  uCut: { value: new THREE.Vector4() },
+  uRes: { value: new THREE.Vector2(1, 1) },
 }
 
-export const START = { x: 1, z: 13.2 }
+export const START = { x: HERO_AT[0], z: HERO_AT[1] }
 
 /** Per-frame state. Kept out of React on purpose. */
 export const world = {

@@ -7,7 +7,7 @@ export interface Project {
   figures: { value: string; label: string }[]
   stack: string[]
   links: { label: string; href: string }[]
-  /** What the 20,000 dots are drawing while this project is on screen. */
+  /** What the 20,000 beads are drawing while this project is on screen. */
   caption: string
 }
 
@@ -35,7 +35,7 @@ export const projects: Project[] = [
       { label: 'Live demo', href: 'https://calen-ai-cloud.vercel.app/' },
       { label: 'Source', href: `${gh}/CalenAI-Cloud` },
     ],
-    caption: 'A month in the calendar. The 30 blue days are filled by one transaction.',
+    caption: 'A month in the calendar. The 30 blue days are filled by one transaction. Drag to turn it.',
   },
   {
     id: 'scheduler',

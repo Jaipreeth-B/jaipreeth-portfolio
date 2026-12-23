@@ -1,69 +1,33 @@
-@property --cut {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 50%;
-}
-
-@property --r {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-
 .gate {
-  --cut: 50%;
+  --cut: 54%;
   --slant: 7%;
-  --mx: 32vw;
-  --my: 60vh;
-  --r: 0px;
   position: relative;
   height: 100svh;
   min-height: 560px;
   overflow: clip;
-  background: #16121f;
-  transition: --cut 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), --r 0.35s;
+  background: #fff;
 }
 
-.gate[data-side='game'] { --cut: 62%; }
-.gate[data-side='software'] { --cut: 38%; }
-.gate[data-aimed='true'] { --r: 210px; }
+.gate-scene { position: absolute !important; inset: 0; opacity: 0; transition: opacity 0.6s; }
+.gate[data-ready='true'] .gate-scene { opacity: 1; }
 
-.half {
+/* Stills under the 3D scene, for the first moment and for browsers without WebGL. */
+.gate-still { position: absolute; inset: 0; background: center / cover no-repeat; }
+
+.gate-still-game,
+.half-game { clip-path: polygon(0 0, calc(var(--cut) + var(--slant)) 0, calc(var(--cut) - var(--slant)) 100%, 0 100%); }
+.half-software { clip-path: polygon(calc(var(--cut) + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--cut) - var(--slant)) 100%); }
+
+.gate-slash {
   position: absolute;
   inset: 0;
-  text-decoration: none;
+  background: #16121f;
+  clip-path: polygon(calc(var(--cut) + var(--slant) - 5px) 0, calc(var(--cut) + var(--slant) + 5px) 0, calc(var(--cut) - var(--slant) + 5px) 100%, calc(var(--cut) - var(--slant) - 5px) 100%);
 }
 
-.half-game { clip-path: polygon(0 0, calc(var(--cut) + var(--slant) - 5px) 0, calc(var(--cut) - var(--slant) - 5px) 100%, 0 100%); color: #16121f; }
-.half-software { clip-path: polygon(calc(var(--cut) + var(--slant) + 5px) 0, 100% 0, 100% 100%, calc(var(--cut) - var(--slant) + 5px) 100%); background: #fff; color: #0d1024; }
-
-.art { position: absolute; inset: 0; background: center / cover no-repeat; }
-
-/* The same pulse colours both worlds: ink becomes anime, idle dots become served requests. */
-.art-lit { mask-image: radial-gradient(circle at var(--mx) var(--my), #000 calc(var(--r) - 1px), transparent var(--r)); }
-
-.gate[data-aimed='false'] .art-lit { animation: pulse 7s ease-in-out infinite; }
-
-@keyframes pulse {
-  0% { --r: 0px; }
-  42%, 62% { --r: 130vmax; }
-  63% { mask-image: linear-gradient(#000, #000); opacity: 1; }
-  85%, 100% { mask-image: linear-gradient(#000, #000); opacity: 0; }
-}
-
-.name {
-  position: absolute;
-  top: clamp(24px, 6vh, 70px);
-  /* Centred on the slash where it crosses the first line, not on the screen. */
-  left: 11vw;
-  right: 0;
-  text-align: center;
-  font-size: clamp(3.4rem, 11.6vw, 11.5rem);
-  line-height: 0.96;
-}
-
-.half-game .name { font-family: 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing: -0.02em; -webkit-text-stroke: clamp(10px, 1.3vw, 20px) #fff; paint-order: stroke fill; }
-.half-software .name { font-family: 'Archivo Variable', Arial, sans-serif; font-weight: 640; font-stretch: 118%; letter-spacing: -0.045em; }
+.half { position: absolute; inset: 0; text-decoration: none; }
+.half-game { color: #16121f; }
+.half-software { color: #0d1024; }
 
 .offer {
   position: absolute;
@@ -108,24 +72,14 @@
 
 /* On phones the slash runs across the screen instead of down it. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .gate { --cut: 47%; --slant: 3.5%; --mx: 30vw; --my: 26vh; }
-  .gate[data-side='game'] { --cut: 52%; }
-  .gate[data-side='software'] { --cut: 42%; }
-  .half-game { clip-path: polygon(0 0, 100% 0, 100% calc(var(--cut) - var(--slant) - 3px), 0 calc(var(--cut) + var(--slant) - 3px)); }
-  .half-software { clip-path: polygon(0 calc(var(--cut) + var(--slant) + 3px), 100% calc(var(--cut) - var(--slant) + 3px), 100% 100%, 0 100%); }
-  .half-game .art { bottom: 40%; background-position: 70% 60%; }
-  .half-software .art { top: 34%; background-position: 60% 50%; }
-  .name { font-size: clamp(3rem, 16.5vw, 7rem); }
-  .half-game .name { top: 18px; left: 0; }
-  .half-software .name { display: none; }
+  .gate-still-game,
+  .half-game { clip-path: polygon(0 0, 100% 0, 100% calc(var(--cut) - var(--slant)), 0 calc(var(--cut) + var(--slant))); }
+  .half-software { clip-path: polygon(0 calc(var(--cut) + var(--slant)), 100% calc(var(--cut) - var(--slant)), 100% 100%, 0 100%); }
+  .gate-slash { clip-path: polygon(0 calc(var(--cut) + var(--slant) - 4px), 100% calc(var(--cut) - var(--slant) - 4px), 100% calc(var(--cut) - var(--slant) + 4px), 0 calc(var(--cut) + var(--slant) + 4px)); }
   .offer { width: auto; right: max(5vw, 18px); gap: 4px; padding: 12px 14px; font-size: 0.9688rem; }
   .offer strong { font-size: 1.25rem; }
   .half-game .offer { bottom: calc(100% - var(--cut) + var(--slant) + 14px); right: 22vw; }
   .half-software .offer { bottom: 76px; left: max(5vw, 18px); }
   .gate-links { left: 0; right: 0; bottom: 0; translate: none; justify-content: space-around; font-size: 0.875rem; }
   .gate-links a { padding: 15px 5px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gate[data-aimed='false'] .art-lit { animation: none; mask-image: none; }
 }

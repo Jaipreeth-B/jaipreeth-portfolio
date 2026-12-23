@@ -1,15 +1,7 @@
 import * as THREE from 'three'
 import { landmarks } from '../../data/games'
-
-/** Small seeded generator, so the island is the same for every visitor. */
-export function mulberry32(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+import { mulberry32 } from './random'
+import { CREATURE_AT, shots } from './shots'
 
 function hash(x: number, y: number) {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
@@ -95,21 +87,35 @@ function scatter(seed: number, count: number, ok: (x: number, z: number, h: numb
   return out
 }
 
+/** Keeps a wedge open between each camera position and what it looks at. */
+const clearOfShots = (x: number, z: number) =>
+  Math.hypot(x - CREATURE_AT[0], z - CREATURE_AT[1]) > 2.6 &&
+  shots.every(({ at, from }) => {
+    const len = Math.hypot(from[0], from[2])
+    if (len > 14) return true
+    const dx = from[0] / len
+    const dz = from[2] / len
+    const along = (x - at[0]) * dx + (z - at[1]) * dz
+    const across = Math.abs((x - at[0]) * dz - (z - at[1]) * dx)
+    return along < 0 || along > len + 2 || across > 2.1 + along * 0.22
+  })
+
 const clearOfPads = (x: number, z: number, r: number) => pads.every((p) => Math.hypot(p.x - x, p.z - z) > r)
 /** Open ground on the south side, where the player lands. */
 const clearOfBeach = (x: number, z: number) => Math.hypot(x - 1, z - 13) > 3.6
 
-export const pines = scatter(11, 38, (x, z, h) => h > 1.3 && clearOfPads(x, z, 3) && clearOfBeach(x, z) && z < 7, 1.5)
+export const pines = scatter(11, 38, (x, z, h) => h > 1.3 && clearOfShots(x, z) && clearOfPads(x, z, 3) && clearOfBeach(x, z) && z < 7, 1.5)
 export const blossoms = scatter(
   29,
   22,
-  (x, z, h) => h > 0.95 && h < 4 && clearOfPads(x, z, 3.2) && clearOfBeach(x, z) && pines.every((p) => Math.hypot(p.x - x, p.z - z) > 1.7),
+  (x, z, h) => h > 0.95 && h < 4 && clearOfShots(x, z) && clearOfPads(x, z, 3.2) && clearOfBeach(x, z) && pines.every((p) => Math.hypot(p.x - x, p.z - z) > 1.7),
   2.2,
 )
 export const rocks = scatter(53, 34, (x, z, h) => h > -0.5 && h < 1.4 && clearOfPads(x, z, 2.6) && clearOfBeach(x, z), 1.1)
 export const tufts = scatter(97, 1500, (x, z, h) => h > 0.85 && h < 4.6 && clearOfPads(x, z, 1.5), 0)
 
 export const solids = [
+  { x: CREATURE_AT[0], z: CREATURE_AT[1], r: 1.6 },
   ...pines.map((p) => ({ x: p.x, z: p.z, r: 0.35 })),
   ...blossoms.map((p) => ({ x: p.x, z: p.z, r: 0.35 })),
 ]

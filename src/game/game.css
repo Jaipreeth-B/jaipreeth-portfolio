@@ -8,7 +8,7 @@
   --rule: 4px;
   --side: max(5vw, 18px, (100vw - 1296px) / 2);
   --dots: radial-gradient(circle, var(--ink) 1.15px, transparent 1.35px) 0 0 / 6px 6px;
-  background: var(--paper);
+  background: #f6d9c4;
   color: var(--ink);
   font: 500 1.0625rem/1.6 'M PLUS 1 Variable', 'Hiragino Sans', system-ui, sans-serif;
 }
@@ -17,9 +17,9 @@
 .game h2,
 .game h3,
 .game-logo,
-.panel strong,
 .echo-button,
-.isle-facts dd {
+.facts dd,
+.systems h4 {
   font-family: 'Dela Gothic One', 'Dela Kana', 'Arial Black', sans-serif;
   font-weight: 400;
 }
@@ -122,66 +122,6 @@
 
 .playing .game-nav { display: none; }
 .playing body { overflow: hidden; }
-
-/* Opening */
-.opening {
-  position: relative;
-  height: 100svh;
-  min-height: 560px;
-  overflow: clip;
-  background: #f6d9c4;
-  border-bottom: var(--rule) solid var(--ink);
-}
-
-.opening-poster,
-.opening .island {
-  position: absolute !important;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.opening-poster { object-fit: cover; object-position: 62% 50%; }
-
-.opening .island { opacity: 0; transition: opacity 0.6s; }
-.opening[data-ready='true'] .island { opacity: 1; }
-.island.is-playing { cursor: crosshair; touch-action: none; }
-
-.opening-copy {
-  position: absolute;
-  left: var(--side);
-  bottom: clamp(28px, 9vh, 96px);
-  width: min(560px, 100% - 2 * var(--side));
-  pointer-events: none;
-  transition: opacity 0.35s, transform 0.5s;
-}
-
-.opening-copy > * { pointer-events: auto; }
-.opening[data-playing='true'] .opening-copy { opacity: 0; transform: translateX(-60px); }
-
-.opening h1 {
-  font-size: clamp(3rem, 8.4vw, 7.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  -webkit-text-stroke: clamp(9px, 1.1vw, 16px) #fff;
-  paint-order: stroke fill;
-  transform: rotate(-3deg);
-  transform-origin: 0 100%;
-}
-
-.bubble {
-  position: relative;
-  max-width: 460px;
-  margin-top: 26px;
-  padding: 16px 20px;
-  border: var(--rule) solid var(--ink);
-  background: #fff;
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.opening-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 
 .sound-toggle {
   position: absolute;
@@ -315,113 +255,6 @@
   100% { transform: scale(1.02); opacity: 0.9; }
 }
 
-/* About: one manga page, gutters cut on a slant */
-.page {
-  padding: clamp(48px, 7vw, 100px) var(--side);
-}
-
-.about {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 0.9fr;
-  grid-template-rows: auto auto;
-  gap: 16px;
-}
-
-.panel {
-  position: relative;
-  min-width: 0;
-  padding: clamp(22px, 3vw, 40px);
-  border: var(--rule) solid var(--ink);
-  background: #fff;
-}
-
-.panel-story { grid-column: 1 / 3; grid-row: 1; padding-right: clamp(22px, 7vw, 100px); }
-.panel-story p { max-width: 62ch; margin-top: 1.1em; }
-
-.panel strong { display: block; font-size: clamp(3.2rem, 5.9vw, 5.2rem); line-height: 1; letter-spacing: -0.02em; }
-.panel strong + p { margin-top: 0.7em; font-weight: 700; max-width: 26ch; }
-
-.panel-gate {
-  grid-column: 3;
-  grid-row: 1 / 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 420px;
-  overflow: clip;
-  background:
-    linear-gradient(to top, var(--sun) 42%, transparent 42%),
-    repeating-conic-gradient(from 0deg at 50% 58%, var(--ink) 0 1.4deg, #fff 1.4deg 6deg);
-}
-
-.panel-gate::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 14%;
-  width: 62%;
-  aspect-ratio: 1;
-  translate: -50% 0;
-  background: var(--coral);
-  clip-path: polygon(0 12%, 100% 12%, 100% 27%, 90% 27%, 90% 100%, 70% 100%, 70% 46%, 30% 46%, 30% 100%, 10% 100%, 10% 27%, 0 27%);
-  filter: drop-shadow(6px 6px 0 var(--ink));
-}
-
-.panel-gate > * { position: relative; }
-.panel-dsa { background: var(--coral); }
-.panel-mentor { background: linear-gradient(#ffffffd9, #ffffffd9) 0 0 / 100% 100%, var(--dots); }
-
-/* Isle of Echoes: the dusk palette of the game */
-.isle {
-  padding: clamp(64px, 9vw, 130px) var(--side) clamp(56px, 8vw, 110px);
-  background: linear-gradient(#1a1a47, #4b3478 45%, #84397a 78%, #b0476f 92%, #f07a66);
-  border-block: var(--rule) solid var(--ink);
-  color: #fff;
-}
-
-.isle-head { display: flex; gap: clamp(20px, 4vw, 64px); align-items: center; }
-
-.kana {
-  flex: none;
-  writing-mode: vertical-rl;
-  font: 400 clamp(4rem, 9.2vw, 8.6rem) / 0.95 'Dela Kana', sans-serif;
-  color: var(--sun);
-}
-
-.game .isle-head h2 { font-size: clamp(2.6rem, 8vw, 6.4rem); line-height: 1; }
-.isle-lead { max-width: 52ch; margin-top: 1.1em; font-size: 1.25rem; line-height: 1.55; }
-
-.isle-facts { display: flex; flex-wrap: wrap; gap: 18px clamp(24px, 4vw, 56px); margin-top: 34px; }
-.isle-facts div { display: flex; flex-direction: column-reverse; }
-.isle-facts dd { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.1; }
-
-.lab {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  margin-top: clamp(44px, 6vw, 84px);
-  border: var(--rule) solid var(--ink);
-  background: #fff;
-  color: var(--ink);
-}
-
-.lab-stage {
-  display: grid;
-  place-items: center;
-  min-height: 340px;
-  padding: 24px;
-  border-right: var(--rule) solid var(--ink);
-  background: repeating-conic-gradient(from 3deg at 50% 60%, #ffe39a 0 7.5deg, var(--sun) 7.5deg 15deg);
-}
-
-.lab-stage svg { width: min(100%, 420px); animation: hatch 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
-
-@keyframes hatch {
-  from { transform: scale(0.7, 1.2); opacity: 0; }
-}
-
-.lab-side { min-width: 0; padding: clamp(22px, 3vw, 40px); }
-.lab-side > p { margin-top: 0.6em; }
-
 .lab-form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0; font-weight: 700; }
 .lab-form input { width: 8.2ch; min-height: 46px; padding: 0 10px; border: 3px solid var(--ink); border-radius: 0; background: #fff; color: inherit; font: inherit; }
 
@@ -448,57 +281,21 @@
 .senses span { position: absolute; right: 8px; line-height: 20px; font-size: 0.875rem; font-weight: 800; }
 .lab-note { min-height: 3.2em; }
 
-.systems {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 34px clamp(24px, 4vw, 56px);
-  margin-top: clamp(44px, 6vw, 76px);
-}
-
-.systems p { margin-top: 0.5em; }
-.isle-note { margin-top: clamp(40px, 5vw, 64px); padding: 18px 22px; background: var(--ink); max-width: 860px; }
-
-/* Other games */
-.games { padding: clamp(56px, 8vw, 110px) var(--side); }
-
-.strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 36px; }
-
-.game-panel { display: flex; flex-direction: column; min-width: 0; border: var(--rule) solid var(--ink); background: #fff; }
-.g-skyline { grid-column: span 5; }
-.g-bird { grid-column: span 7; }
-.g-text { grid-column: span 8; }
-.g-ttt { grid-column: span 4; }
-
-.game-text { padding: 22px 24px 24px; }
-.game-text p { margin: 0.5em 0 0.7em; max-width: 60ch; }
-.game-text a { font-weight: 800; }
-
-.game-art { display: grid; place-items: center; flex: 1; min-height: 230px; border-bottom: var(--rule) solid var(--ink); overflow: clip; }
-
-.g-skyline .game-art { background: linear-gradient(#1a1a47, #5a3f8c 70%, #b3507f); color: #ffffff80; }
-.moon-demo { display: grid; justify-items: center; gap: 22px; padding: 24px 16px; }
+.moon-demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; background: #241f55; color: #ffffff80; }
 .moon-demo .moons { gap: 6px; }
-.moon-demo .moon { width: clamp(38px, 4.4vw, 58px); }
+.moon-demo .moon { width: 34px; }
 .moon-demo button { background: #fff; color: var(--ink); }
 
 .moons { display: flex; gap: 3px; }
 .moon { width: 28px; }
 
-.g-bird .game-art { background: linear-gradient(#8ed8e0, #d8f3e6); }
-.bird-panel { width: 100%; height: 100%; min-height: 230px; }
-.bird-pipes { animation: pipes 3.6s linear infinite; }
-.bird-body { animation: flap 0.72s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate; }
-
-@keyframes pipes { to { transform: translateX(-210px); } }
-@keyframes flap { from { transform: translateY(-13px); } to { transform: translateY(15px); } }
-
-.adventure { flex: 1; padding: 22px 24px 26px; border-top: var(--rule) solid var(--ink); background: var(--ink); color: #fff; }
+.adventure { padding: 16px 18px 18px; background: var(--ink); color: #fff; }
 .adventure-status { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 800; color: var(--sun); }
-.adventure-text { min-height: 5em; margin-top: 12px; font-size: 1.125rem; }
+.adventure-text { min-height: 6.4em; margin-top: 10px; }
 .adventure-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .adventure-choices button { background: #fff; color: var(--ink); border-color: #fff; }
 
-.ttt { display: grid; flex: 1; justify-items: center; align-content: center; gap: 14px; padding: 26px; border-bottom: var(--rule) solid var(--ink); background: linear-gradient(#ffffffe0, #ffffffe0), var(--dots); font-weight: 700; }
+.ttt { display: grid; justify-items: center; gap: 12px; padding: 20px; border: 3px solid var(--ink); background: linear-gradient(#ffffffe0, #ffffffe0), var(--dots); font-weight: 700; }
 .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 232px); border: 3px solid var(--ink); background: var(--ink); gap: 3px; }
 .ttt-board button { aspect-ratio: 1; padding: 14%; border: 0; border-radius: 0; background: #fff; }
 .ttt-board button:hover { background: #fff1c9; }
@@ -506,82 +303,123 @@
 .ttt-board svg { width: 100%; fill: none; stroke: var(--coral); stroke-width: 4; stroke-linecap: square; }
 .ttt-board circle { stroke: var(--teal); }
 
-/* Skills */
-.loadout { padding: clamp(56px, 7vw, 96px) var(--side); background: var(--sun); border-block: var(--rule) solid var(--ink); }
-.loadout dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px clamp(28px, 5vw, 80px); margin-top: 34px; }
-.loadout dt { font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 1.3rem; }
-.loadout dd { margin-top: 6px; font-size: 1.125rem; font-weight: 600; }
 
-/* Path */
-.path { padding: clamp(56px, 8vw, 110px) var(--side); }
-.path ol { margin-top: 28px; }
-.path li { display: grid; grid-template-columns: 220px 1fr; gap: 8px 32px; padding: 24px 0; border-top: 3px solid var(--ink); }
-.path-when { font-weight: 800; }
-.path li div p { max-width: 66ch; }
-.path h3 + p { margin-top: 6px; }
+/* The island stays behind the whole page. Each section is a stop on a flight around it. */
+.world {
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: clip;
+}
 
-/* Contact */
-.ending {
-  position: relative;
+.world-poster,
+.world .island {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world-poster { object-fit: cover; object-position: 62% 50%; }
+.world .island { opacity: 0; transition: opacity 0.6s; }
+.world[data-ready='true'] .island { opacity: 1; }
+.island.is-playing { cursor: crosshair; touch-action: none; }
+
+.game main { position: relative; z-index: 1; pointer-events: none; }
+.game main > * > * { pointer-events: auto; }
+.playing .game main { visibility: hidden; }
+
+.opening {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  padding: clamp(64px, 9vw, 130px) var(--side) 48px;
-  border-top: var(--rule) solid var(--ink);
-  background: var(--coral);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: 100svh;
+  padding: 90px var(--side) clamp(28px, 9vh, 96px);
 }
 
-.ending > div { max-width: 760px; }
-.ending p { margin-top: 14px; font-size: 1.125rem; font-weight: 600; }
-
-.ending-mail {
-  display: inline-block;
-  margin-top: 22px;
-  font: 400 clamp(1.15rem, 3.2vw, 2.1rem) / 1.3 'Dela Gothic One', 'Arial Black', sans-serif;
-  overflow-wrap: anywhere;
+.opening h1 {
+  font-size: clamp(3rem, 8.4vw, 7.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: clamp(9px, 1.1vw, 16px) #fff;
+  paint-order: stroke fill;
+  transform: rotate(-3deg);
+  transform-origin: 0 100%;
 }
 
-.ending ul { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 26px; font-weight: 700; }
-.ending li a { display: inline-block; padding: 10px 0; }
+.bubble { max-width: 460px; margin-top: 26px; padding: 16px 20px; border: var(--rule) solid var(--ink); background: #fff; font-size: 1.125rem; font-weight: 600; }
+.opening-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 
-.tbc { display: grid; justify-items: end; font-weight: 800; }
-.tbc span { font: 400 clamp(3.4rem, 8vw, 6.6rem) / 1 'Dela Kana', sans-serif; }
+.chapter { display: flex; align-items: center; min-height: 128svh; padding: 12svh var(--side); }
+.card-right { justify-content: flex-end; }
+
+.card {
+  width: min(500px, 45%);
+  padding: clamp(20px, 2.4vw, 32px);
+  border: var(--rule) solid var(--ink);
+  background: #fff;
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.card-wide { width: min(640px, 52%); }
+.card-dusk { background: #241f55; color: #fff; }
+.card-sun { background: var(--sun); }
+.card-coral { background: var(--coral); }
+.game .card h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.game .card .card-title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.game .card#isle h2 { font-size: 3rem; }
+.card > * + * { margin-top: 0.95em; }
+.card > a { display: inline-block; padding: 6px 0; font-weight: 800; }
+.lead { font-size: 1.1875rem; }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.facts div { display: flex; flex-direction: column-reverse; }
+.facts dd { color: var(--sun); font-size: 2.1rem; line-height: 1.15; }
+
+.systems { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.systems h4 { margin: 0; color: var(--sun); font-size: 1.0625rem; }
+.systems p { font-size: 1rem; line-height: 1.5; }
+.isle-note { padding-top: 0.95em; border-top: 2px solid #ffffff59; font-size: 1rem; }
+
+.loadout { display: grid; gap: 16px; }
+.loadout dt { font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 1.1rem; }
+.loadout dd { font-weight: 600; }
+
+.entry { padding-top: 0.95em; border-top: 3px solid var(--ink); }
+.when { font-weight: 800; }
+
+.ending-mail { font: 400 clamp(1.05rem, 1.9vw, 1.5rem) / 1.3 'Dela Gothic One', 'Arial Black', sans-serif; overflow-wrap: anywhere; }
+.ending-links { display: flex; flex-wrap: wrap; gap: 0 22px; font-weight: 700; }
+.ending-links a { display: inline-block; padding: 9px 0; }
+.tbc { display: flex; align-items: center; justify-content: flex-end; gap: 14px; font-weight: 800; }
+.tbc span { font: 400 2.6rem / 1 'Dela Kana', sans-serif; }
 
 @media (max-width: 1000px) {
-  .about { grid-template-columns: 1fr 1fr; }
-  .panel-story { grid-column: 1 / -1; padding-right: clamp(22px, 3vw, 40px); }
-  .panel-gate { grid-column: 1; grid-row: 2 / 4; min-height: 380px; }
-  .systems { grid-template-columns: 1fr 1fr; }
-  .g-skyline, .g-bird, .g-text, .g-ttt { grid-column: 1 / -1; }
   .game-nav nav a:nth-child(1), .game-nav nav a:nth-child(4) { display: none; }
+  .systems { grid-template-columns: 1fr; }
+}
+
+/* Phones: the landmark on top, the card below it. */
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .chapter { align-items: flex-end; min-height: 0; padding: 58svh 14px 40px; }
+  .card, .card-wide { width: 100%; max-width: 640px; margin-inline: auto; box-shadow: none; }
 }
 
 @media (max-width: 700px) {
   .game-nav { gap: 8px; }
   .game-nav nav { display: none; }
-  .opening-copy { bottom: auto; top: 84px; }
+  .opening { justify-content: flex-start; padding-top: 84px; }
   .opening h1 { font-size: clamp(2.7rem, 14.5vw, 4.4rem); }
   .bubble { margin-top: 18px; padding: 12px 15px; font-size: 1rem; }
   .opening-actions { margin-top: 18px; }
   .btn-big { min-height: 50px; font-size: 1rem; }
-  .lab, .loadout dl, .systems { grid-template-columns: 1fr; }
-  .lab-stage { min-height: 260px; border-right: 0; border-bottom: var(--rule) solid var(--ink); }
-  .isle-head { align-items: flex-start; }
-  .kana { font-size: 3.1rem; }
-  .isle-lead { font-size: 1.125rem; }
-  .path li { grid-template-columns: 1fr; }
   .hud-box { padding: 7px 10px; font-size: 0.875rem; }
   .hud-creature { width: 188px; }
   .hud-exit { margin-left: 0; }
   .hud-bottom { align-items: center; justify-content: space-between; padding-right: 0; padding-bottom: 60px; }
   .hud-help { font-size: 0.875rem; }
   .echo-button { width: 80px; height: 80px; }
-}
-
-@media (max-width: 460px) {
-  .about { grid-template-columns: 1fr; }
-  .panel-gate { grid-column: 1; grid-row: auto; }
-  .panel-gate::before { width: 44%; top: 10%; }
 }

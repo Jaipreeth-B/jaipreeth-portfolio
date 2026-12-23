@@ -121,9 +121,10 @@ export function Listener() {
         const sx = c.x - s.x
         const sz = c.z - s.z
         const sd = Math.hypot(sx, sz)
-        if (sd < 0.75 && sd > 0) {
-          c.x = s.x + (sx / sd) * 0.75
-          c.z = s.z + (sz / sd) * 0.75
+        const gap = s.r + 0.4
+        if (sd < gap && sd > 0) {
+          c.x = s.x + (sx / sd) * gap
+          c.z = s.z + (sz / sd) * gap
         }
       }
       const want = Math.atan2(dx, dz)

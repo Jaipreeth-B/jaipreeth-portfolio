@@ -3,6 +3,18 @@ import { uniforms } from './world'
 import { LIGHT, WORLD } from './terrain'
 import { landmarks } from '../../data/games'
 
+/** On the opening screen, each world is only drawn on its own side of the slash. */
+export const cutGLSL = /* glsl */ `
+  uniform vec4 uCut; // edge at top or left, edge at bottom or right, on, portrait
+  uniform vec2 uRes;
+  void cutAway(float side) {
+    if (uCut.z < .5) return;
+    vec2 p = gl_FragCoord.xy / uRes;
+    float d = uCut.w > .5 ? p.y - 1. + mix(uCut.x, uCut.y, p.x) : mix(uCut.y, uCut.x, p.y) - p.x;
+    if (d * side < 0.) discard;
+  }
+`
+
 /**
  * Every surface on the island is drawn twice in the same shader: once as a
  * black-and-white manga page (ink, white and halftone), once as cel-shaded
@@ -11,6 +23,7 @@ import { landmarks } from '../../data/games'
 const common = /* glsl */ `
   #define ZONES ${landmarks.length}
   uniform float uTime, uFull, uSky, uFlash, uDpr;
+  uniform vec3 uFocus[2];
   uniform vec4 uPulses[6];
   uniform vec3 uZones[ZONES];
   uniform vec3 uPlayer;
@@ -43,6 +56,8 @@ const common = /* glsl */ `
     }
     for (int i = 0; i < ZONES; i++)
       m = max(m, step(distance(p, uZones[i].xy) + wobble, uZones[i].z));
+    for (int i = 0; i < 2; i++)
+      m = max(m, step(distance(p, uFocus[i].xy) + wobble, uFocus[i].z));
     return vec2(m, edge);
   }
 
@@ -106,12 +121,14 @@ export function toonMaterial({ color = '#ffffff', tone, terrain, wind = 0, glow 
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
+      ${cutGLSL}
       ${common}
       uniform vec3 uColor;
       uniform float uTone;
       varying vec3 vWorld, vNormal, vTint;
       varying float vShade;
       void main() {
+        cutAway(1.);
         vec3 n = normalize(vNormal);
         vec3 base = uColor * vTint;
         float tone = uTone;
@@ -189,7 +206,7 @@ export function outlineMaterial(width: number, wind = 0) {
         v.xyz += normalize(mat3(viewMatrix) * mat3(modelMatrix) * n) * width;
         gl_Position = projectionMatrix * v;
       }`,
-    fragmentShader: `void main() { gl_FragColor = vec4(.075, .06, .11, 1.); }`,
+    fragmentShader: `${cutGLSL} void main() { cutAway(1.); gl_FragColor = vec4(.075, .06, .11, 1.); }`,
   })
 }
 
@@ -204,10 +221,12 @@ export function seaMaterial(heights: THREE.Texture) {
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
+      ${cutGLSL}
       ${common}
       uniform sampler2D uHeights;
       varying vec3 vWorld;
       void main() {
+        cutAway(1.);
         vec2 p = vWorld.xz;
         vec2 uv = p / ${WORLD.toFixed(1)} + .5;
         float h = (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) ? texture2D(uHeights, uv).r : -1.8;
@@ -246,7 +265,7 @@ export function seaMaterial(heights: THREE.Texture) {
         manga = mix(manga, INK, shoreInk);
 
         vec2 m = reveal(p);
-        m.x = max(m.x, step(1. - uSky * 2.2, smoothstep(240., 14., dist) * .7));
+        m.x = max(m.x, step(1. - uSky * 3.2, smoothstep(240., 14., dist) * .7));
         vec3 col = mix(manga, anime, m.x);
         col = mix(col, vec3(1., .95, .72), m.y * .85);
         col = mix(col, vec3(1.), uFlash * .7);
@@ -267,6 +286,7 @@ export function skyMaterial() {
         gl_Position = projectionMatrix * viewMatrix * vec4(cameraPosition + position, 1.);
       }`,
     fragmentShader: /* glsl */ `
+      ${cutGLSL}
       ${common}
       varying vec3 vDir;
 
@@ -291,6 +311,7 @@ export function skyMaterial() {
       }
 
       void main() {
+        cutAway(1.);
         vec3 dir = normalize(vDir);
         float el = dir.y;
         float az = atan(dir.x, -dir.z);

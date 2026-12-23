@@ -1,4 +1,4 @@
-import { mulberry32 } from '../game/island/terrain'
+import { mulberry32 } from '../game/island/random'
 
 /** One dot for each request in the CalenAI load test. */
 export const COUNT = 20000
@@ -12,6 +12,8 @@ export const STILL = 0
 export const FALL = 1
 export const BEAT = 2
 export const FIELD = 3
+/** Turns around the middle of the group. */
+export const ORBIT = 4
 
 const W = (motion: number, accent: number) => motion + Math.min(0.99, Math.max(0, accent) * 0.99)
 
@@ -150,3 +152,86 @@ export const bell = () =>
       put(i, x * 1.18, y - 1.6 + (top ? 0.12 : 0), (rnd() - 0.5) * 0.7, W(STILL, top ? 1 : 0.04))
     }
   }, 6)
+
+/** Points spread evenly over the surface of a box. */
+function onBox(rnd: () => number, w: number, h: number, d: number) {
+  const faces = [w * h, w * d, h * d]
+  let pick = rnd() * (faces[0] + faces[1] + faces[2])
+  const u = rnd() - 0.5
+  const v = rnd() - 0.5
+  const side = rnd() < 0.5 ? -0.5 : 0.5
+  if ((pick -= faces[0]) < 0) return [u * w, v * h, side * d]
+  if ((pick -= faces[1]) < 0) return [u * w, side * h, v * d]
+  return [side * w, u * h, v * d]
+}
+
+/** Four slabs in a rack, one for each project in the list. */
+export const rack = () =>
+  make((put, rnd) => {
+    for (let i = 0; i < COUNT; i++) {
+      const k = i % 4
+      const y = (k - 1.5) * 1.12
+      if (i % 9 === 0) {
+        // Status lights and a drawer line on the front
+        const x = -1.7 + Math.floor(rnd() * 4) * 0.34
+        put(i, x + (rnd() - 0.5) * 0.17, y + (rnd() - 0.5) * 0.17, 1.13, W(STILL, 1))
+        continue
+      }
+      const [x, dy, z] = onBox(rnd, 4.2, 0.78, 2.2)
+      put(i, x, y + dy, z, W(STILL, k === 3 ? 0.5 : 0.08))
+    }
+  }, 7)
+
+/** Four steps up: degree, internship, mentoring, and what comes next. */
+export const stairs = () =>
+  make((put, rnd) => {
+    const heights = [0.8, 1.6, 2.5, 3.5]
+    for (let i = 0; i < COUNT; i++) {
+      let r = rnd() * 8.4
+      let k = 0
+      while (r > heights[k]) r -= heights[k++]
+      const [x, y, z] = onBox(rnd, 1.12, heights[k], 1.9)
+      put(i, (k - 1.5) * 1.16 + x, y + heights[k] / 2 - 1.9, z, W(STILL, [0.06, 0.24, 0.5, 1][k]))
+    }
+  }, 8)
+
+/** Five groups of skills in orbit, sized by how many skills each one holds. */
+export const orbs = (counts: number[]) =>
+  make((put, rnd) => {
+    const total = counts.reduce((a, b) => a + b, 0)
+    for (let i = 0; i < COUNT; i++) {
+      const a = rnd() * Math.PI * 2
+      if (rnd() < 0.09) {
+        const r = 2.45 + (rnd() - 0.5) * 0.04
+        put(i, Math.cos(a) * r, 0, Math.sin(a) * r, W(ORBIT, 0))
+        continue
+      }
+      let r = rnd() * total
+      let k = 0
+      while (r > counts[k] && k < counts.length - 1) r -= counts[k++]
+      const size = 0.3 * Math.sqrt(counts[k])
+      const v = rnd() * 2 - 1
+      const s = Math.sqrt(1 - v * v) * size
+      const home = (k / counts.length) * Math.PI * 2
+      put(i, Math.cos(home) * 2.45 + Math.cos(a) * s, v * size, Math.sin(home) * 2.45 + Math.sin(a) * s, W(ORBIT, [1, 0.12, 0.62, 0.3, 0.85][k % 5]))
+    }
+  }, 9)
+
+/** A sealed envelope. */
+export const envelope = () =>
+  make((put, rnd) => {
+    const w = 4.8
+    const h = 3.1
+    for (let i = 0; i < COUNT; i++) {
+      if (i % 5 < 2) {
+        // Flap: a triangle hanging from the top edge, lifted off the front
+        const y = 1 - Math.sqrt(rnd())
+        const x = (rnd() - 0.5) * w * (1 - y)
+        put(i, x, h / 2 - y * h * 0.62, 0.3 + y * 0.22, W(STILL, 1))
+        continue
+      }
+      const [x, y, z] = onBox(rnd, w, h, 0.42)
+      const fold = z > 0 && Math.abs(Math.abs(x) / (w / 2) - (0.1 - y / (h / 2)) * 1.0) < 0.035 && y < 0.1
+      put(i, x, y, z, W(STILL, fold ? 1 : 0.1))
+    }
+  }, 10)

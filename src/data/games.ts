@@ -33,7 +33,7 @@ export const landmarks: Landmark[] = [
     z: 1.5,
     title: 'Flappy Bird',
     line: 'Physics-based 2D arcade game in Unity, with its own spawner and scoring.',
-    section: 'games',
+    section: 'bird',
   },
   {
     id: 'sword',
@@ -41,7 +41,7 @@ export const landmarks: Landmark[] = [
     z: 2.5,
     title: 'Text-based adventure',
     line: 'A branching story game in Java Swing. Excalibur is in there somewhere.',
-    section: 'games',
+    section: 'adventure',
   },
   {
     id: 'tiles',
@@ -49,7 +49,7 @@ export const landmarks: Landmark[] = [
     z: 9,
     title: 'Tic-tac-toe in C',
     line: 'Where it started, in first year: a board, an array and a win check.',
-    section: 'games',
+    section: 'tiles',
   },
   {
     id: 'camp',
@@ -65,7 +65,7 @@ export const landmarks: Landmark[] = [
     z: 0.5,
     title: 'GATE CS 2026',
     line: '96th percentile, placing in the top 4% of candidates nationwide.',
-    section: 'path',
+    section: 'gate',
   },
 ]
 

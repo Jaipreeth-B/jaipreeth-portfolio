@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { tour } from './shots'
 import { heightAt, solids, surfaceAt, surfaceGain } from './terrain'
 import { Shape } from './Toon'
 import { makeNoise, uniforms, useIsland, world } from './world'
@@ -74,6 +75,12 @@ export function Hero() {
       p.angle += diff * Math.min(1, dt * 12)
     }
 
+    if (!playing) {
+      // Turns to face you while you read about it.
+      const want = Math.round(tour.smooth) === 1 ? -0.2 : Math.PI
+      p.angle += Math.atan2(Math.sin(want - p.angle), Math.cos(want - p.angle)) * Math.min(1, dt * 5)
+    }
+
     let vx = mx * p.speed
     let vz = mz * p.speed
     if (p.knock > 0) {
@@ -121,7 +128,7 @@ export function Hero() {
     arms[1].current!.rotation.x = run > 0.7 ? 1.15 - swing * 0.2 : swing * 0.6 * run
     tail.forEach((ref, i) => {
       const flutter = Math.sin(t * (5 + run * 7) - i * 0.9)
-      ref.current!.rotation.x = (i === 0 ? -0.55 - run * 0.75 : -0.06) + flutter * (0.1 + 0.1 * run)
+      ref.current!.rotation.x = (i === 0 ? 0.4 + run * 0.9 : 0.05) + flutter * (0.1 + 0.1 * run)
       ref.current!.rotation.y = flutter * 0.18
     })
   })

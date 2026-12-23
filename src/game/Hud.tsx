@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { landmarks } from '../data/games'
 import { jumpTo } from '../shared/route'
 import { useMedia } from '../shared/hooks'
@@ -17,7 +17,6 @@ export function Hud() {
   const { playing, found, card, health, creature, noise, storm, hit, setPlaying, closeCard } = useIsland()
   const touch = useMedia('(pointer: coarse)')
   const [boom, setBoom] = useState(0)
-  const more = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!hit) return
@@ -57,12 +56,13 @@ export function Hud() {
           <p>{place.line}</p>
           <div>
             <button
-              ref={more}
+              
               type="button"
               className="btn"
               onClick={() => {
                 setPlaying(false)
-                jumpTo(place.section)
+                // The page is hidden during play, so wait until it is back.
+                setTimeout(() => jumpTo(place.section), 60)
               }}
             >
               Read about it
